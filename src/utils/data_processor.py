@@ -17,7 +17,7 @@ class DataProcessor:
         
         Parameters:
         -----------
-        symbol : str
+        symbol : str/home/ahmed/Desktop/DRL-Trading-Bot/src/live_trading.py
             The trading pair symbol (e.g., 'BTCUSDT')
         interval : str
             The timeframe interval (e.g., '1h', '1d')
