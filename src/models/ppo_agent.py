@@ -434,7 +434,7 @@ class PPOAgent:
         self.next_states = []
         self.dones = []
         self.action_probs = []
-    
+
     def save_models(self, actor_path, critic_path):
         """Save actor and critic models to disk"""
         self.actor.save(actor_path)
@@ -444,4 +444,21 @@ class PPOAgent:
         """Load actor and critic models from disk"""
         self.actor = tf.keras.models.load_model(actor_path)
         self.critic = tf.keras.models.load_model(critic_path)
+
+    def reset_risk_metrics(self, initial_capital):
+        self.initial_balance = initial_capital
+        self.current_balance = initial_capital
+        self.total_profit = 0
+        self.max_drawdown = 0
+        self.win_trades = 0
+        self.loss_trades = 0
+        self.trade_history = []
     
+    def update_volatility(self, price_history):
+        # import numpy as np
+
+        if len(price_history) < 2:
+            self.volatility = 0
+        else:
+            returns = np.diff(price_history) / price_history[:-1]
+            self.volatility = np.std(returns)

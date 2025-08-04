@@ -16,11 +16,11 @@ if __name__ == "__main__":
                         help='Trading pair symbol (default: BTCUSDT)')
     parser.add_argument('--interval', type=str, default='1h',
                         help='Timeframe interval (default: 1h)')
-    parser.add_argument('--start-date', type=str, default='2023-05-29',
+    parser.add_argument('--start-date', type=str, default='2023-01-1',
                         help='Start date for training data (default: 2024-04-01)')
     parser.add_argument('--end-date', type=str, default='2025-03-1',
                         help='End date for training data (default: 2021-07-20)')
-    parser.add_argument('--episodes', type=int, default=3000,
+    parser.add_argument('--episodes', type=int, default=10,
                         help='Number of training episodes (default: 4000 as in the paper)')
     parser.add_argument('--trajectory-size', type=int, default=1000,
                         help='Number of steps in each trajectory (default: 1000 as in the paper)')

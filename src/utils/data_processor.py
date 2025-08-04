@@ -37,7 +37,7 @@ class DataProcessor:
         DataFrame containing the historical data
         """
         if self.offline:
-            return self.get_data_offline()
+            return self.get_data_offline(symbol, interval, start_str, end_str=None)
         
         if source == 'binance':
             from binance.client import Client
@@ -327,15 +327,16 @@ class DataProcessor:
         plt.savefig('technical_indicators.png')
         plt.close() 
         
-    def get_data_offline(self):
+    def get_data_offline(self, symbol, interval, start_str, end_str=None):
         # Create DataFrame from files
 
         df = pd.read_csv(
         f'./src/data/{self.symbol}/{self.symbol}_{self.interval}_binance_candel.csv')
         
         df = df.drop(columns=['ignore'], errors='ignore')
+        df = df.loc[start_str:end_str]
         # Convert to numeric values
-        df['timestamp'] = pd.to_datetime(df['timestamp'], unit='ms')
+        df['timestamp'] = pd.to_datetime(df['timestamp'])
         
         df["close_time"] = pd.to_datetime(df["close_time"])
         df.set_index('timestamp', inplace=True)

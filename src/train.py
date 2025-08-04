@@ -611,7 +611,7 @@ def train_agent(
     
     while not done:
         # Get action with position sizing
-        action, _, position_size = test_agent.get_action(test_state, training=False)
+        action, position_size = test_agent.get_action(test_state, training=False)
         position_sizes.append(position_size)
         
         # Take action in environment with position sizing
