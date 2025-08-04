@@ -415,6 +415,7 @@ def train_agent(
                     # Update progress bar
                     pbar.update(1)
                     pbar.set_postfix({
+                        'orders_count': f'{orders_count}',
                         'reward': f'{episode_reward:.2f}', 
                         'net_worth': f'${info["net_worth"]:.2f}',
                     })
