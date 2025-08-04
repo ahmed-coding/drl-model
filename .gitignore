@@ -2,3 +2,5 @@ venv/
 cuda_11.2.2_460.32.03_linux.run
 Unconfirmed 489658.crdownload
 venv_3.10/
+*.csv
+*.pyc

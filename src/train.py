@@ -135,7 +135,7 @@ def train_agent(
     
     # Step 1: Input Data (as shown in Figure 4)
     print("Step 1: Loading and processing data...")
-    data_processor = DataProcessor()
+    data_processor = DataProcessor(symbol=symbol, interval=interval)
     df = data_processor.download_data(symbol, interval, start_date, end_date)
     
     # Step 2: Add indicators (as shown in Figure 4)

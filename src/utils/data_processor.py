@@ -8,8 +8,12 @@ import matplotlib.pyplot as plt
 class DataProcessor:
     """Process cryptocurrency data for the trading bot"""
     
-    def __init__(self):
-        self.scaler = MinMaxScaler(feature_range=(-1, 1)) 
+    def __init__(self, symbol, interval, offline= True):
+        
+        self.scaler = MinMaxScaler(feature_range=(-1, 1))
+        self.symbol = symbol
+        self.interval = interval
+        self.offline = offline
     
     def download_data(self, symbol, interval, start_str, end_str=None, source='binance'):
         """
@@ -32,6 +36,9 @@ class DataProcessor:
         --------
         DataFrame containing the historical data
         """
+        if self.offline:
+            return self.get_data_offline()
+        
         if source == 'binance':
             from binance.client import Client
             client = Client('F9NT4xEgm4NBLXljYuWO7TJPZxkQSyZe8L4m0pCYOksxAfwtcV2jSH1NFiPzR2St', '3tAjZHrzYgLurUGg72Ly8CcrFTNxi0rWkcDjHaTgDqIEJF4EVKpJCEmpzSPhc5AO')  # Use API keys if needed
@@ -319,3 +326,25 @@ class DataProcessor:
         plt.tight_layout()
         plt.savefig('technical_indicators.png')
         plt.close() 
+        
+    def get_data_offline(self):
+        # Create DataFrame from files
+
+        df = pd.read_csv(
+        f'./src/data/{self.symbol}/{self.symbol}_{self.interval}_binance_candel.csv')
+        
+        df = df.drop(columns=['ignore'], errors='ignore')
+        # Convert to numeric values
+        df['timestamp'] = pd.to_datetime(df['timestamp'], unit='ms')
+        
+        df["close_time"] = pd.to_datetime(df["close_time"])
+        df.set_index('timestamp', inplace=True)
+        
+        # Convert price and volume columns to float
+        numeric_columns = ['open', 'high', 'low', 'close', 'volume']
+        df[numeric_columns] = df[numeric_columns].astype(float)
+        
+        # Keep only essential columns
+        df = df[numeric_columns]
+        
+        return df

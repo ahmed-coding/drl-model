@@ -18,7 +18,7 @@ if __name__ == "__main__":
                         help='Timeframe interval (default: 1h)')
     parser.add_argument('--start-date', type=str, default='2023-05-29',
                         help='Start date for training data (default: 2024-04-01)')
-    parser.add_argument('--end-date', type=str, default='2025-05-12',
+    parser.add_argument('--end-date', type=str, default='2025-03-1',
                         help='End date for training data (default: 2021-07-20)')
     parser.add_argument('--episodes', type=int, default=3000,
                         help='Number of training episodes (default: 4000 as in the paper)')

@@ -1,0 +1,77 @@
+Episode: 0/20, Score: -110.45, Win Rate: 49.82%, Balance: 23621.15, Epsilon: 0.8393
+date romaing for episode 0: 00:09:41
+--> Model save in: dqn_trading_model/model_21_ep0.keras
+
+Episode: 1/20, Score: 962.17, Win Rate: 49.99%, Balance: 21893.10, Epsilon: 0.7026
+date romaing for episode 1: 00:22:29
+--> Model save in: dqn_trading_model/model_21_ep1.keras
+
+Episode: 2/20, Score: 2106.91, Win Rate: 49.28%, Balance: 20376.37, Epsilon: 0.5882
+date romaing for episode 2: 00:33:46
+
+Episode: 3/20, Score: 3002.21, Win Rate: 49.86%, Balance: 58225.06, Epsilon: 0.4924
+date romaing for episode 3: 00:41:29
+--> Model save in: dqn_trading_model/model_21_ep3.keras
+
+Episode: 4/20, Score: 3782.82, Win Rate: 49.91%, Balance: 53642.54, Epsilon: 0.4123
+date romaing for episode 4: 00:46:57
+--> Model save in: dqn_trading_model/model_21_ep4.keras
+
+Episode: 5/20, Score: 3713.75, Win Rate: 48.57%, Balance: 93219.97, Epsilon: 0.3451
+date romaing for episode 5: 00:51:09
+--> Model save in: dqn_trading_model/model_21_ep5.keras
+
+
+Episode: 6/20, Score: 4334.69, Win Rate: 49.18%, Balance: -3142.55, Epsilon: 0.2889
+date romaing for episode 6: 00:52:01
+--> Model save in: dqn_trading_model/model_21_ep6.keras
+
+--------------------
+Episode: 7/20, Score: 5226.74, Win Rate: 47.89%, Balance: -58117.00, Epsilon: 0.2419
+date romaing for episode 7: 00:57:22
+--> Model save in: dqn_trading_model/model_21_ep7.keras
+
+Episode: 8/20, Score: 5538.13, Win Rate: 47.60%, Balance: -25895.01, Epsilon: 0.2025
+date romaing for episode 8: 00:58:32
+--> Model save in: dqn_trading_model/model_21_ep8.keras
+
+Episode: 9/20, Score: 6682.43, Win Rate: 46.98%, Balance: -62901.86, Epsilon: 0.1695
+date romaing for episode 9: 00:59:54
+--> Model save in: dqn_trading_model/model_21_ep9.keras
+
+--------------------
+Episode: 13/20, Score: 7659.41, Win Rate: 47.84%, Balance: 123087.20, Epsilon: 0.0833
+date romaing for episode 13: 01:04:44
+
+--------------------
+Episode: 14/20, Score: 8456.62, Win Rate: 45.14%, Balance: 53337.96, Epsilon: 0.0697
+date romaing for episode 14: 01:05:36
+--> Model save in: dqn_trading_model/model_21_ep14.keras
+
+--------------------
+Episode: 15/20, Score: 8440.03, Win Rate: 43.25%, Balance: 28837.39, Epsilon: 0.0584
+date romaing for episode 15: 01:06:15
+
+
+--------------------
+Episode: 16/20, Score: 7684.86, Win Rate: 43.70%, Balance: 65578.59, Epsilon: 0.0489
+date romaing for episode 16: 01:06:16
+--> Model save in: dqn_trading_model/model_21_ep16.keras
+
+
+--------------------
+Episode: 17/20, Score: 8993.54, Win Rate: 41.60%, Balance: 12781.13, Epsilon: 0.0409
+date romaing for episode 17: 01:06:47
+--> Model save in: dqn_trading_model/model_21_ep17.keras
+
+--------------------
+Episode: 18/20, Score: 9192.02, Win Rate: 41.72%, Balance: 57606.43, Epsilon: 0.0342
+date romaing for episode 18: 01:06:07
+--> Model save in: dqn_trading_model/model_21_ep18.keras
+
+--------------------
+Episode: 19/20, Score: 9268.23, Win Rate: 39.56%, Balance: 23236.40, Epsilon: 0.0287
+date romaing for episode 19: 01:06:46
+--> Model save in: dqn_trading_model/model_21_ep19.keras
+--> Total Time Training: 23:37:10
+--> Model save in: dqn_trading_model/model_21_final.keras
