@@ -334,13 +334,16 @@ class DataProcessor:
         f'./src/data/{self.symbol}/{self.symbol}_{self.interval}_binance_candel.csv')
         
         df = df.drop(columns=['ignore'], errors='ignore')
-        df = df.loc[start_str:end_str]
+        
         # Convert to numeric values
         df['timestamp'] = pd.to_datetime(df['timestamp'])
         
         df["close_time"] = pd.to_datetime(df["close_time"])
+        
         df.set_index('timestamp', inplace=True)
         
+        
+
         # Convert price and volume columns to float
         numeric_columns = ['open', 'high', 'low', 'close', 'volume']
         df[numeric_columns] = df[numeric_columns].astype(float)
@@ -348,4 +351,5 @@ class DataProcessor:
         # Keep only essential columns
         df = df[numeric_columns]
         
+        df = df.loc[start_str:end_str]
         return df

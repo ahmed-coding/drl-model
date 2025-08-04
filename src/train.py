@@ -7,6 +7,8 @@ from datetime import datetime
 import tensorflow as tf
 from tqdm import tqdm
 
+os.environ['TF_FORCE_GPU_ALLOW_GROWTH'] = 'true'
+
 # Add the parent directory to sys.path to allow imports from src
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -615,7 +617,7 @@ def train_agent(
         position_sizes.append(position_size)
         
         # Take action in environment with position sizing
-        next_state, reward, done, info = test_env.step(action, position_size)
+        next_state, reward, done, info = test_env.step(action)
         
         # Calculate PnL for risk tracking
         pnl = info['net_worth'] - test_env.prev_net_worth
@@ -630,9 +632,9 @@ def train_agent(
             })
             
             # Update risk metrics in the agent
-            test_agent.remember(test_state, action, reward, next_state, done, None,
-                              position_size=position_size, pnl=pnl)
-        
+            test_agent.remember(test_state, action, reward, next_state, done, None)
+            # agent.remember(state, action, reward, next_state, done, action_probs)
+
         # Update volatility estimate periodically (every 20 steps)
         if test_env.current_step % 20 == 0 and test_env.current_step > lookback_window_size:
             # Get the appropriate price column name
@@ -654,23 +656,24 @@ def train_agent(
         if test_env.current_step % 100 == 0:
             pbar.set_postfix({
                 'net_worth': f'${info["net_worth"]:.2f}',
-                'position': f'{position_size:.2f}',
-                'drawdown': f'{test_agent.current_drawdown:.2%}'
+                # 'position': f'{position_size:.2f}',
+                'drawdown': f'{test_agent.max_drawdown:.2%}'
             })
     
     pbar.close()
     
     # Calculate test metrics
     test_return = test_env.net_worth - initial_balance
-    test_return_pct = (test_return / initial_balance) * 100
-    
+    # test_return_pct = (test_return / initial_balance) * 100
+    performance_metrics = test_env.get_performance_metrics()
+    test_return_pct = performance_metrics['return_pct']
     print(f"\nTest Results for {symbol} with Risk Management:")
     print(f"Initial Balance: ${initial_balance:.2f}")
     print(f"Final Balance: ${test_env.net_worth:.2f}")
     print(f"Return: ${test_return:.2f} ({test_return_pct:.2f}%)")
     print(f"Avg Position Size: {np.mean(position_sizes):.2f}")
-    print(f"Max Drawdown: {test_agent.current_drawdown:.2%}")
-    print(f"Win Rate: {test_agent.win_count}/{test_agent.total_trades} = {test_agent.win_count/max(1, test_agent.total_trades):.2%}")
+    print(f"Max Drawdown: {performance_metrics['max_drawdown']:.2%}")
+    # print(f"Win Rate: {test_agent.win_trades}/{(performance_metrics['total_trades'])} = {test_agent.win_trades/max(1, test_agent.trade_history.count()):.2% or 0}")
     
     # Compare to buy and hold strategy
     price_column = 'close_orig' if 'close_orig' in test_df.columns else 'close'

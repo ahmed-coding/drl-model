@@ -2,6 +2,9 @@ import tensorflow as tf
 from tensorflow.keras.models import Model
 from tensorflow.keras.layers import Input, Dense, Conv1D, MaxPooling1D, LSTM, Flatten, Concatenate, Dropout
 from tensorflow.keras.optimizers import Adam
+import os
+
+os.environ['TF_FORCE_GPU_ALLOW_GROWTH'] = 'true'
 
 class CNNLSTM:
     """CNN-LSTM model for feature extraction and time series forecasting based on the paper architecture"""

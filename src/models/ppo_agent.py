@@ -4,6 +4,8 @@ from tensorflow.keras.optimizers import Adam
 from tensorflow.keras.optimizers.schedules import ExponentialDecay, PiecewiseConstantDecay
 import tensorflow.keras.backend as K
 from src.models.cnn_lstm_model import CNNLSTM
+import os
+os.environ['TF_FORCE_GPU_ALLOW_GROWTH'] = 'true'
 
 class PPOAgent:
     """PPO Agent for cryptocurrency trading"""
