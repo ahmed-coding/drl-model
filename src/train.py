@@ -611,7 +611,7 @@ def train_agent(
     
     print("Running test with risk management...")
     pbar = tqdm(total=len(test_df) - lookback_window_size, desc="Testing")
-    
+    toreder_count = 0
     while not done:
         # Get action with position sizing
         action, position_size = test_agent.get_action(test_state, training=False)
@@ -625,6 +625,7 @@ def train_agent(
         
         # Track trade information if this was a buy or sell action
         if action in [0, 2]:
+            toreder_count += 1
             test_trades.append({
                 'action': 'buy' if action == 0 else 'sell',
                 'price': info['current_price'],
@@ -656,9 +657,10 @@ def train_agent(
         pbar.update(1)
         if test_env.current_step % 100 == 0:
             pbar.set_postfix({
+                'orders_count': f'{orders_count}',
                 'net_worth': f'${info["net_worth"]:.2f}',
                 # 'position': f'{position_size:.2f}',
-                'drawdown': f'{test_agent.max_drawdown:.2%}'
+                'prev_net_worth': f'${test_env.prev_net_worth:.2%}'
             })
     
     pbar.close()
