@@ -2,7 +2,7 @@ import os
 import sys
 
 os.environ['TF_FORCE_GPU_ALLOW_GROWTH'] = 'true'
-
+# os.environ['CUDA_VISIBLE_DEVICES'] = '-1'
 # Add current directory to the Python path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -81,7 +81,7 @@ if __name__ == "__main__":
             print(f"⚠️ Warning: Could not enable mixed precision: {e}")
             print("Continuing with default precision settings")
     
-    print(f"\n📈 Starting training for {args.symbol} from {args.start_date} to {args.end_date} and {args.interval}")
+    print(f"\n📈 Starting training for {args.symbol} from {args.start_date} to {args.end_date} in interval {args.interval}")
     print(f"📊 Training configuration:")
     print(f"  - Episodes: {episodes}")
     print(f"  - Trajectory size: {args.trajectory_size} steps per episode")

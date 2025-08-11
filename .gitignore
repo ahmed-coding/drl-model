@@ -4,3 +4,4 @@ Unconfirmed 489658.crdownload
 venv_3.10/
 *.csv
 *.pyc
+test.py

@@ -421,7 +421,7 @@ def train_agent(
                         'orders_count': f'{orders_count}',
                         'reward': f'{episode_reward:.2f}', 
                         'net_worth': f'${info["net_worth"]:.2f}',
-                        'best_net_worth': f'${best_net_worth}',
+                        'best_net_worth': f'${best_net_worth:.2f}',
 
                     })
                     
@@ -667,7 +667,7 @@ def train_agent(
             'orders_count': f'{toreder_count}',
             'test_reward': f'{test_reward:.3f}',
             'net_worth': f'${info["net_worth"]:.2f}',
-            'best_net_worth': f'${best_net_worth}',
+            'best_net_worth': f'${best_net_worth:.2f}',
             # 'position': f'{position_size:.2f}',
             # 'prev_net_worth': f'${test_env.prev_net_worth:.2%}'
         })
