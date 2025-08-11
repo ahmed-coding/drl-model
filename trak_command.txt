@@ -7,3 +7,5 @@ python train_bot.py --start-date 2023-1-1 --end-date 2025-1-1 --trajectory-size 
 python train_bot.py --start-date 2023-1-1 --end-date 2025-1-1 --trajectory-size 10000 --lookback-window 25 --resume-from 122 --episodes 126 --interval 3m
 
 python train_bot.py --start-date 2023-1-1 --end-date 2023-5-1 --trajectory-size 10000 --lookback-window 25 --resume-from 124 --episodes 125 --interval 3m
+
+python train_bot.py --start-date 2023-5-1 --end-date 2024-1-1 --trajectory-size 10000 --lookback-window 25 --resume-from 125 --episodes 126 --interval 3m

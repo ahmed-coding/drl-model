@@ -380,7 +380,7 @@ def train_agent(
             next_states = []
             dones = []
             action_probs_list = []
-            
+            best_net_worth = 0
             # Collect trajectory
             try:
                 while steps < trajectory_size and not done:
@@ -413,12 +413,16 @@ def train_agent(
                     episode_reward += reward
                     steps += 1
                     
+                    best_net_worth = info["net_worth"] if info["net_worth"] >  best_net_worth else best_net_worth
+                    
                     # Update progress bar
                     pbar.update(1)
                     pbar.set_postfix({
                         'orders_count': f'{orders_count}',
                         'reward': f'{episode_reward:.2f}', 
                         'net_worth': f'${info["net_worth"]:.2f}',
+                        'best_net_worth': f'${best_net_worth}',
+
                     })
                     
                     # No intermediate state saving needed since we save the latest model before each episode
@@ -613,6 +617,8 @@ def train_agent(
     print("Running test with risk management...")
     pbar = tqdm(total=len(test_df) - lookback_window_size, desc="Testing")
     toreder_count = 0
+    test_reward = 0
+    best_net_worth = 0
     while not done:
         # Get action with position sizing
         action, position_size = test_agent.get_action(test_state, training=False)
@@ -623,7 +629,7 @@ def train_agent(
         
         # Calculate PnL for risk tracking
         pnl = info['net_worth'] - test_env.prev_net_worth
-        
+        test_reward += reward
         # Track trade information if this was a buy or sell action
         if action in [0, 2]:
             toreder_count += 1
@@ -653,16 +659,18 @@ def train_agent(
         # Update state and record reward
         test_state = next_state
         test_rewards.append(reward)
-        
+        best_net_worth = info["net_worth"] if info["net_worth"] >  best_net_worth else best_net_worth
         # Update progress bar
         pbar.update(1)
-        if test_env.current_step % 100 == 0:
-            pbar.set_postfix({
-                'orders_count': f'{orders_count}',
-                'net_worth': f'${info["net_worth"]:.2f}',
-                # 'position': f'{position_size:.2f}',
-                'prev_net_worth': f'${test_env.prev_net_worth:.2%}'
-            })
+        # if test_env.current_step % 100 == 0:
+        pbar.set_postfix({
+            'orders_count': f'{toreder_count}',
+            'test_reward': f'{test_reward:.3f}',
+            'net_worth': f'${info["net_worth"]:.2f}',
+            'best_net_worth': f'${best_net_worth}',
+            # 'position': f'{position_size:.2f}',
+            # 'prev_net_worth': f'${test_env.prev_net_worth:.2%}'
+        })
     
     pbar.close()
     

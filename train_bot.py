@@ -81,7 +81,7 @@ if __name__ == "__main__":
             print(f"⚠️ Warning: Could not enable mixed precision: {e}")
             print("Continuing with default precision settings")
     
-    print(f"\n📈 Starting training for {args.symbol} from {args.start_date} to {args.end_date}")
+    print(f"\n📈 Starting training for {args.symbol} from {args.start_date} to {args.end_date} and {args.interval}")
     print(f"📊 Training configuration:")
     print(f"  - Episodes: {episodes}")
     print(f"  - Trajectory size: {args.trajectory_size} steps per episode")
