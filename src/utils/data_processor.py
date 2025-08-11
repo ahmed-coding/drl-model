@@ -37,7 +37,7 @@ class DataProcessor:
         DataFrame containing the historical data
         """
         if self.offline:
-            return self.get_data_offline(symbol, interval, start_str, end_str=None)
+            return self.get_data_offline(symbol, interval, start_str, end_str)
         
         if source == 'binance':
             from binance.client import Client
