@@ -2,7 +2,7 @@ import os
 import sys
 
 os.environ['TF_FORCE_GPU_ALLOW_GROWTH'] = 'true'
-# os.environ['CUDA_VISIBLE_DEVICES'] = '-1'
+os.environ['CUDA_VISIBLE_DEVICES'] = '-1'
 # Add current directory to the Python path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
