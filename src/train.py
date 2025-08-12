@@ -368,7 +368,7 @@ def train_agent(
             print(f"Collecting trajectory...")
             steps = 0
             
-            trajectory_size = int(len(train_df))
+            # trajectory_size = int(len(train_df))
             
             # Use tqdm for progress bar
             pbar = tqdm(total=trajectory_size, desc="Collecting experiences")
