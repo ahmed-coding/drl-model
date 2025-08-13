@@ -368,7 +368,7 @@ def train_agent(
             print(f"Collecting trajectory...")
             steps = 0
             
-            # trajectory_size = int(len(train_df))
+            trajectory_size = int(len(train_df))
             
             # Use tqdm for progress bar
             pbar = tqdm(total=trajectory_size, desc="Collecting experiences")
@@ -387,7 +387,7 @@ def train_agent(
             try:
                 while steps < trajectory_size and not done:
                     # Actor predict action on given states with risk management
-                    action, action_probs = agent.get_action(state)
+                    action, action_probs = agent.get_action(state, training=False)
                     
                     # Environment take predicted action (as shown in Figure 4)
                     next_state, reward, done, info = train_env.step(action)
