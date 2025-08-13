@@ -387,7 +387,7 @@ def train_agent(
             try:
                 while steps < trajectory_size and not done:
                     # Actor predict action on given states with risk management
-                    action, action_probs = agent.get_action(state, training=False)
+                    action, action_probs = agent.get_action(state)
                     
                     # Environment take predicted action (as shown in Figure 4)
                     next_state, reward, done, info = train_env.step(action)
