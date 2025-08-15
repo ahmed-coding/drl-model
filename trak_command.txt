@@ -4,4 +4,6 @@ python train_bot.py --start-date 2020-1-1 --end-date 2020-3-1 --trajectory-size 
 
 python train_bot.py --start-date 2020-3-1 --end-date 2020-6-1 --trajectory-size 2000 --resume-from 2 --episodes 3 --interval 1m --batch-size 128 --no-gpu
 
+python train_bot.py --start-date 2020-6-1 --end-date 2020-10-1 --trajectory-size 2000 --resume-from 3 --episodes 4 --interval 1m --batch-size 128 --no-gpu
+
 python train_bot.py --start-date 2023-1-1 --end-date 2025-1-1 --trajectory-size 2000 --lookback-window 25 --resume-from 50 --episodes 90 --interval 15m
