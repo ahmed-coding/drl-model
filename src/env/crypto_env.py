@@ -43,7 +43,7 @@ class CryptoTradingEnv(gym.Env):
         
     def reset(self):
         # Reset step
-        self.current_step = self.lookback_window_size
+        # self.current_step = self.lookback_window_size
         
         # Reset balance, holdings, net worth
         self.balance = self.initial_balance
