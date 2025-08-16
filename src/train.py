@@ -150,6 +150,7 @@ def train_agent(
     
     # Split into training and testing sets
     train_size = int(len(df) * (1 - test_split))
+    
     train_df = df.iloc[:train_size]
     test_df = df.iloc[train_size:]
     
@@ -368,7 +369,7 @@ def train_agent(
             print(f"Collecting trajectory...")
             steps = 0
             
-            trajectory_size = int(len(train_df))
+            # trajectory_size = int(len(train_df))
             
             # Use tqdm for progress bar
             pbar = tqdm(total=trajectory_size, desc="Collecting experiences")
