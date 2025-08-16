@@ -1,5 +1,6 @@
 python train_bot.py --start-date 2020-1-1 --end-date 2020-1-15 --trajectory-size 2000  --episodes 5 --interval 1m 
 
+python train_bot.py --start-date 2020-1-1 --end-date 2020-1-15 --trajectory-size 2000 --resume-from 5 --episodes 15 --interval 3m 
 
 python train_bot.py --start-date 2020-1-1 --end-date 2020-3-1 --trajectory-size 2000 --resume-from 1 --episodes 2 --interval 1m --batch-size 128 --no-gpu
 
