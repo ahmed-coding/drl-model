@@ -62,6 +62,9 @@ class CryptoTradingEnv(gym.Env):
         self.position = 0  # 0: no position, 1: long position
         self.positions_history = [0]
         
+        # Track win Rate
+        self.win_trad = 0
+        
         # Get first observation
         return self._next_observation()
     
@@ -199,6 +202,11 @@ class CryptoTradingEnv(gym.Env):
             # Update balance and holdings
             self.balance += sell_amount
             
+            # wpdate win trade
+            if sell_amount > 0:
+                
+                self.win_trad += 1
+            
             # Record trade with detailed metrics
             self.trades.append({
                 'step': self.current_step,
@@ -268,7 +276,9 @@ class CryptoTradingEnv(gym.Env):
             'final_net_worth': self.net_worth,
             'return_pct': (self.net_worth / self.initial_balance - 1) * 100,
             'max_drawdown': np.max(drawdowns) * 100 if len(drawdowns) > 0 else 0,
-            'sharpe_ratio': np.mean(returns) / (np.std(returns) + 1e-9) * np.sqrt(252) if len(returns) > 1 else 0
+            'sharpe_ratio': np.mean(returns) / (np.std(returns) + 1e-9) * np.sqrt(252) if len(returns) > 1 else 0,
+            'win_trades': self.win_trad,
+            'win_rate': (self.win_trad / len(sell_trades)) * 100  
         }
             
     def render(self, mode='human'):

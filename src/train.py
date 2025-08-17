@@ -157,6 +157,9 @@ def train_agent(
     print(f"Training data: {len(train_df)} samples")
     print(f"Testing data: {len(test_df)} samples")
     
+    # clean the large varible
+    df = None
+    
     # Step 4: Initialize environment (as shown in Figure 4)
     print("Step 4: Initializing environment...")
     train_env = CryptoTradingEnv(train_df, lookback_window_size, initial_balance, commission)
@@ -437,9 +440,11 @@ def train_agent(
                 
             pbar.close()
                 
+            train_performance_metrics = train_env.get_performance_metrics()
             # Print trajectory summary
             print(f"Collected {steps} steps, Final reward: {episode_reward:.2f}, Net worth: ${info['net_worth']:.2f}")
             print(f"Orders executed: {orders_count}")
+            print(f"Final Win Rate : {train_performance_metrics['win_rate']:.2%}%")
             
             # Make sure trajectory_steps_per_episode is being tracked
             if 'trajectory_steps_per_episode' in train_history:
@@ -505,6 +510,7 @@ def train_agent(
             total_hours = total_time.total_seconds() / 3600
             print(f"Total training time so far: {total_hours:.2f} hours")
             
+            print(f"Final Win Rate : {performance_metrics['win_rate']:.2%}%")
             # Save models and training metrics at specified frequency
             if (episode + 1) % save_freq == 0:
                 print(f"Saving metrics at episode {episode+1}...")
@@ -576,6 +582,10 @@ def train_agent(
     total_time = end_time - start_time
     total_hours = total_time.total_seconds() / 3600
     print(f"Total training time: {total_hours:.2f} hours")
+    
+    # clean the large varible
+    train_df = None
+    df = None
     
     # Test the trained agent
     print("Starting testing...")
@@ -684,6 +694,7 @@ def train_agent(
     test_return = test_env.net_worth - initial_balance
     # test_return_pct = (test_return / initial_balance) * 100
     performance_metrics = test_env.get_performance_metrics()
+    
     test_return_pct = performance_metrics['return_pct']
     print(f"\nTest Results for {symbol} with Risk Management:")
     print(f"Initial Balance: ${initial_balance:.2f}")
@@ -691,6 +702,7 @@ def train_agent(
     print(f"Return: ${test_return:.2f} ({test_return_pct:.2f}%)")
     print(f"Avg Position Size: {np.mean(position_sizes):.2f}")
     print(f"Max Drawdown: {performance_metrics['max_drawdown']:.2%}")
+    print(f"Final Win Rate : {performance_metrics['win_rate']:.2%}%")
     # print(f"Win Rate: {test_agent.win_trades}/{(performance_metrics['total_trades'])} = {test_agent.win_trades/max(1, test_agent.trade_history.count()):.2% or 0}")
     
     # Compare to buy and hold strategy
