@@ -278,7 +278,7 @@ class CryptoTradingEnv(gym.Env):
             'max_drawdown': np.max(drawdowns) * 100 if len(drawdowns) > 0 else 0,
             'sharpe_ratio': np.mean(returns) / (np.std(returns) + 1e-9) * np.sqrt(252) if len(returns) > 1 else 0,
             'win_trades': self.win_trad,
-            'win_rate': (self.win_trad / len(sell_trades)) * 100  
+            'win_rate': ((self.win_trad / len(sell_trades)) * 100  ) if len(drawdowns) > 0  and self.win_trad > 0 else 0
         }
             
     def render(self, mode='human'):

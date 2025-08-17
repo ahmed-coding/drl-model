@@ -345,6 +345,8 @@ class DataProcessor:
         
 
         # Convert price and volume columns to float
+        # numeric_columns = ['open', 'high', 'low', 'close', 'volume', 'quote_asset_volume', 'number_of_trades', 'taker_buy_base_vol', 'taker_buy_quote_vol' ,'liquidity']
+
         numeric_columns = ['open', 'high', 'low', 'close', 'volume']
         df[numeric_columns] = df[numeric_columns].astype(float)
         

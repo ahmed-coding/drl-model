@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 from datetime import datetime
 import tensorflow as tf
 from tqdm import tqdm
+import gc
 
 os.environ['TF_FORCE_GPU_ALLOW_GROWTH'] = 'true'
 
@@ -510,7 +511,6 @@ def train_agent(
             total_hours = total_time.total_seconds() / 3600
             print(f"Total training time so far: {total_hours:.2f} hours")
             
-            print(f"Final Win Rate : {performance_metrics['win_rate']:.2%}%")
             # Save models and training metrics at specified frequency
             if (episode + 1) % save_freq == 0:
                 print(f"Saving metrics at episode {episode+1}...")
@@ -544,7 +544,18 @@ def train_agent(
             
             # Clear memory to free up RAM
             agent.clear_memory()
+                        
+            # Optimize memory usage
+            def clear_large_variables():
+                """Clear large variables to free up RAM."""
+                nonlocal train_df, df
+                train_df = None
+                df = None
+                gc.collect()  # Force garbage collection
             
+            # Clear memory after training
+            clear_large_variables()
+
             # Add a flush to ensure outputs are written to log files
             sys.stdout.flush()
             
