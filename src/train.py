@@ -160,6 +160,7 @@ def train_agent(
     
     # clean the large varible
     df = None
+    gc.collect()  # Force garbage collection
     
     # Step 4: Initialize environment (as shown in Figure 4)
     print("Step 4: Initializing environment...")
