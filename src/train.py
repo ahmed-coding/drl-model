@@ -446,6 +446,7 @@ def train_agent(
             # Print trajectory summary
             print(f"Collected {steps} steps, Final reward: {episode_reward:.2f}, Net worth: ${info['net_worth']:.2f}")
             print(f"Orders executed: {orders_count}")
+            print(f"Win Trade: {train_performance_metrics['win_trades']}")
             print(f"Final Win Rate : {train_performance_metrics['win_rate']:.2%}%")
             
             # Make sure trajectory_steps_per_episode is being tracked
@@ -713,6 +714,8 @@ def train_agent(
     print(f"Final Balance: ${test_env.net_worth:.2f}")
     print(f"Return: ${test_return:.2f} ({test_return_pct:.2f}%)")
     print(f"Avg Position Size: {np.mean(position_sizes):.2f}")
+    # print(f"Total Trades:{performance_metrics['win_trades']} Win Trades: {performance_metrics['win_trades']}")
+    print(f"Win Trades: {performance_metrics['win_trades']}")
     print(f"Max Drawdown: {performance_metrics['max_drawdown']:.2%}")
     print(f"Final Win Rate : {performance_metrics['win_rate']:.2%}%")
     # print(f"Win Rate: {test_agent.win_trades}/{(performance_metrics['total_trades'])} = {test_agent.win_trades/max(1, test_agent.trade_history.count()):.2% or 0}")

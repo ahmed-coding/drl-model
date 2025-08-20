@@ -48,6 +48,7 @@ class CryptoTradingEnv(gym.Env):
         # Reset balance, holdings, net worth
         self.balance = self.initial_balance
         self.crypto_held = 0
+        self.entry_price = 0
         self.net_worth = self.initial_balance
         self.prev_net_worth = self.initial_balance
         
@@ -173,6 +174,9 @@ class CryptoTradingEnv(gym.Env):
             self.balance = self.balance - transaction_cost
             self.position = 1  # Long position
             
+            # Update Entry Price
+            self.entry_price = price
+            
             # Record trade with timestamp
             self.trades.append({
                 'step': self.current_step,
@@ -203,7 +207,7 @@ class CryptoTradingEnv(gym.Env):
             self.balance += sell_amount
             
             # wpdate win trade
-            if sell_amount > 0:
+            if self.entry_price < price :
                 
                 self.win_trad += 1
             
