@@ -16,5 +16,6 @@ python train_bot.py --start-date 2023-1-1 --end-date 2025-3-1 --trajectory-size 
 
 python train_bot.py --start-date 2020-1-1 --end-date 2022-3-1 --trajectory-size 2000 --resume-from 150 --episodes 200 --interval 3m
 
+python train_bot.py --start-date 2021-1-1 --end-date 2022-2-3 --trajectory-size 2000 --resume-from 200 --episodes 300 --interval 3m
 
 python train_bot.py --start-date 2020-1-1 --end-date 2020-3-1 --trajectory-size 2000 --resume-from 1 --episodes 2 --interval 1m --batch-size 128 --no-gpu
