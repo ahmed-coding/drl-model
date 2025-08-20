@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 from datetime import datetime
 import tensorflow as tf
 from tqdm import tqdm
+import gc
 
 os.environ['TF_FORCE_GPU_ALLOW_GROWTH'] = 'true'
 
@@ -150,11 +151,16 @@ def train_agent(
     
     # Split into training and testing sets
     train_size = int(len(df) * (1 - test_split))
+    
     train_df = df.iloc[:train_size]
     test_df = df.iloc[train_size:]
     
     print(f"Training data: {len(train_df)} samples")
     print(f"Testing data: {len(test_df)} samples")
+    
+    # clean the large varible
+    df = None
+    gc.collect()  # Force garbage collection
     
     # Step 4: Initialize environment (as shown in Figure 4)
     print("Step 4: Initializing environment...")
@@ -242,6 +248,8 @@ def train_agent(
                     # Try to load actor_loss_per_replay data
                     if history_ep is not None:
                         actor_loss_path = f'results/{symbol}_actor_loss_per_replay_ep{history_ep}.npy'
+                        # actor_loss_path = f'results/{symbol}_actor_loss_per_replay_ep{start_episode}.npy'
+
                     else:
                         # Find the latest actor loss file
                         actor_loss_files = [f for f in os.listdir('results') if f.startswith(f'{symbol}_actor_loss_per_replay_ep') and f.endswith('.npy')]
@@ -254,13 +262,15 @@ def train_agent(
                     if os.path.exists(actor_loss_path):
                         try:
                             actor_loss_per_replay = np.load(actor_loss_path).tolist()
-                            print(f"Loaded actor loss per replay data: {len(actor_loss_per_replay)} records")
+                            print(f"Loaded actor loss per replay data: {len(actor_loss_per_replay)} records from {actor_loss_path}")
                         except Exception as e:
                             print(f"Error loading actor loss data: {e}")
                     
                     # Similarly for trajectory steps
                     if history_ep is not None:
                         trajectory_steps_path = f'results/{symbol}_trajectory_steps_ep{history_ep}.npy'
+                        # trajectory_steps_path = f'results/{symbol}_trajectory_steps_ep{start_episode}.npy'
+
                     else:
                         # Find the latest trajectory steps file
                         trajectory_files = [f for f in os.listdir('results') if f.startswith(f'{symbol}_trajectory_steps_ep') and f.endswith('.npy')]
@@ -273,7 +283,7 @@ def train_agent(
                     if os.path.exists(trajectory_steps_path):
                         try:
                             trajectory_steps = np.load(trajectory_steps_path).tolist()
-                            print(f"Loaded trajectory steps data: {len(trajectory_steps)} episodes")
+                            print(f"Loaded trajectory steps data: {len(trajectory_steps)} episodes from {trajectory_steps_path}")
                         except Exception as e:
                             print(f"Error loading trajectory steps data: {e}")
                     
@@ -369,6 +379,7 @@ def train_agent(
             steps = 0
             
             # trajectory_size = int(len(train_df))
+            
             # Use tqdm for progress bar
             pbar = tqdm(total=trajectory_size, desc="Collecting experiences")
             
@@ -435,9 +446,12 @@ def train_agent(
                 
             pbar.close()
                 
+            train_performance_metrics = train_env.get_performance_metrics()
             # Print trajectory summary
             print(f"Collected {steps} steps, Final reward: {episode_reward:.2f}, Net worth: ${info['net_worth']:.2f}")
             print(f"Orders executed: {orders_count}")
+            print(f"Win Trade: {train_performance_metrics['win_trades']}")
+            print(f"Final Win Rate : {train_performance_metrics['win_rate']:.2f}%")
             
             # Make sure trajectory_steps_per_episode is being tracked
             if 'trajectory_steps_per_episode' in train_history:
@@ -536,7 +550,18 @@ def train_agent(
             
             # Clear memory to free up RAM
             agent.clear_memory()
+                        
+            # Optimize memory usage
+            def clear_large_variables():
+                """Clear large variables to free up RAM."""
+                nonlocal train_df, df
+                train_df = None
+                df = None
+                gc.collect()  # Force garbage collection
             
+            # Clear memory after training
+            clear_large_variables()
+
             # Add a flush to ensure outputs are written to log files
             sys.stdout.flush()
             
@@ -574,6 +599,10 @@ def train_agent(
     total_time = end_time - start_time
     total_hours = total_time.total_seconds() / 3600
     print(f"Total training time: {total_hours:.2f} hours")
+    
+    # clean the large varible
+    train_df = None
+    df = None
     
     # Test the trained agent
     print("Starting testing...")
@@ -682,13 +711,17 @@ def train_agent(
     test_return = test_env.net_worth - initial_balance
     # test_return_pct = (test_return / initial_balance) * 100
     performance_metrics = test_env.get_performance_metrics()
+    
     test_return_pct = performance_metrics['return_pct']
     print(f"\nTest Results for {symbol} with Risk Management:")
     print(f"Initial Balance: ${initial_balance:.2f}")
     print(f"Final Balance: ${test_env.net_worth:.2f}")
     print(f"Return: ${test_return:.2f} ({test_return_pct:.2f}%)")
     print(f"Avg Position Size: {np.mean(position_sizes):.2f}")
-    print(f"Max Drawdown: {performance_metrics['max_drawdown']:.2%}")
+    # print(f"Total Trades:{performance_metrics['win_trades']} Win Trades: {performance_metrics['win_trades']}")
+    print(f"Win Trades: {performance_metrics['win_trades']}")
+    print(f"Max Drawdown: {performance_metrics['max_drawdown']:.2f}")
+    print(f"Final Win Rate : {performance_metrics['win_rate']:.2f}%")
     # print(f"Win Rate: {test_agent.win_trades}/{(performance_metrics['total_trades'])} = {test_agent.win_trades/max(1, test_agent.trade_history.count()):.2% or 0}")
     
     # Compare to buy and hold strategy

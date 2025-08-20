@@ -1,23 +1,27 @@
-python train_bot.py --start-date 2023-1-1 --end-date 2025-1-1 --trajectory-size 2000 --lookback-window 25 --resume-from 30 --episodes 50 --interval 30m
+python train_bot.py --start-date 2020-1-1 --end-date 2020-1-15 --trajectory-size 2000  --episodes 5 --interval 1m 
 
-python train_bot.py --start-date 2023-1-1 --end-date 2025-1-1 --trajectory-size 2000 --lookback-window 25 --resume-from 50 --episodes 90 --interval 15m
+python train_bot.py --start-date 2020-1-1 --end-date 2020-1-15 --trajectory-size 2000 --resume-from 5 --episodes 15 --interval 3m 
 
-python train_bot.py --start-date 2023-1-1 --end-date 2025-1-1 --trajectory-size 2000 --lookback-window 25 --resume-from 90 --episodes 120 --interval 5m
+python train_bot.py --start-date 2020-1-1 --end-date 2020-1-15 --trajectory-size 2000 --resume-from 15 --episodes 40 --interval 3m
 
-python train_bot.py --start-date 2023-1-1 --end-date 2025-1-1 --trajectory-size 10000 --lookback-window 25 --resume-from 122 --episodes 126 --interval 3m
+python train_bot.py --start-date 2020-1-1 --end-date 2020-4-1 --trajectory-size 2000 --resume-from 40 --episodes 80 --interval 3m
 
-python train_bot.py --start-date 2023-1-1 --end-date 2023-5-1 --trajectory-size 10000 --lookback-window 25 --resume-from 124 --episodes 125 --interval 3m
+python train_bot.py --start-date 2020-1-1 --end-date 2020-4-1 --trajectory-size 2000 --resume-from 80 --episodes 120 --interval 3m
 
-python train_bot.py --start-date 2023-5-1 --end-date 2024-1-1 --trajectory-size 10000 --lookback-window 25 --resume-from 125 --episodes 126 --interval 3m
+python train_bot.py --start-date 2023-1-1 --end-date 2025-3-1 --trajectory-size 2000 --resume-from 120 --episodes 120 --interval 3m
 
-python train_bot.py --start-date 2023-1-1 --end-date 2023-2-1 --trajectory-size 10000 --lookback-window 25 --resume-from 126 --episodes 128 --interval 1m
+python train_bot.py --start-date 2023-1-1 --end-date 2025-3-1 --trajectory-size 2000 --resume-from 120 --episodes 150 --interval 3m
 
-python train_bot.py --start-date 2023-1-1 --end-date 2023-2-1 --trajectory-size 10000 --lookback-window 25 --resume-from 126 --episodes 128 --interval 1m --batch-size 128
+python train_bot.py --start-date 2023-1-1 --end-date 2025-3-1 --trajectory-size 2000 --resume-from 150 --episodes 151 --interval 3m
 
-python train_bot.py --start-date 2023-1-1 --end-date 2023-2-1 --trajectory-size 10000 --lookback-window 25 --resume-from 130 --episodes 135 --interval 1m
+python train_bot.py --start-date 2020-1-1 --end-date 2022-3-1 --trajectory-size 2000 --resume-from 150 --episodes 200 --interval 3m
 
-python train_bot.py --start-date 2023-2-1 --end-date 2023-3-1 --trajectory-size 2000 --lookback-window 25 --resume-from 135 --episodes 140 --interval 1m
+python train_bot.py --start-date 2021-1-1 --end-date 2022-2-3 --trajectory-size 2000 --resume-from 200 --episodes 300 --interval 3m
 
-python train_bot.py --start-date 2023-3-1 --end-date 2023-4-1 --trajectory-size 10000 --lookback-window 25 --resume-from 140 --episodes 145 --interval 1m
+python train_bot.py --start-date 2021-7-1 --end-date 2022-2-3 --trajectory-size 2000 --resume-from 256 --episodes 300 --interval 3m
 
-python train_bot.py --start-date 2023-4-1 --end-date 2023-5-1 --trajectory-size 100000 --lookback-window 25 --resume-from 145 --episodes 150 --interval 1m
+python train_bot.py --start-date 2021-9-1 --end-date 2022-2-3 --trajectory-size 2000 --resume-from 268 --episodes 300 --interval 3m
+
+python train_bot.py --start-date 2021-11-1 --end-date 2022-2-3 --trajectory-size 2000 --resume-from 286 --episodes 300 --interval 3m
+
+python train_bot.py --start-date 2020-1-1 --end-date 2020-3-1 --trajectory-size 2000 --resume-from 1 --episodes 2 --interval 1m --batch-size 128 --no-gpu

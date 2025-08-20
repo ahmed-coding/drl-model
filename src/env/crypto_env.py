@@ -43,11 +43,12 @@ class CryptoTradingEnv(gym.Env):
         
     def reset(self):
         # Reset step
-        self.current_step = self.lookback_window_size
+        # self.current_step = self.lookback_window_size
         
         # Reset balance, holdings, net worth
         self.balance = self.initial_balance
         self.crypto_held = 0
+        self.entry_price = 0
         self.net_worth = self.initial_balance
         self.prev_net_worth = self.initial_balance
         
@@ -61,6 +62,9 @@ class CryptoTradingEnv(gym.Env):
         # Track positions for visualization
         self.position = 0  # 0: no position, 1: long position
         self.positions_history = [0]
+        
+        # Track win Rate
+        self.win_trad = 0
         
         # Get first observation
         return self._next_observation()
@@ -170,6 +174,9 @@ class CryptoTradingEnv(gym.Env):
             self.balance = self.balance - transaction_cost
             self.position = 1  # Long position
             
+            # Update Entry Price
+            self.entry_price = price
+            
             # Record trade with timestamp
             self.trades.append({
                 'step': self.current_step,
@@ -198,6 +205,11 @@ class CryptoTradingEnv(gym.Env):
             
             # Update balance and holdings
             self.balance += sell_amount
+            
+            # wpdate win trade
+            if self.entry_price < price :
+                
+                self.win_trad += 1
             
             # Record trade with detailed metrics
             self.trades.append({
@@ -268,7 +280,9 @@ class CryptoTradingEnv(gym.Env):
             'final_net_worth': self.net_worth,
             'return_pct': (self.net_worth / self.initial_balance - 1) * 100,
             'max_drawdown': np.max(drawdowns) * 100 if len(drawdowns) > 0 else 0,
-            'sharpe_ratio': np.mean(returns) / (np.std(returns) + 1e-9) * np.sqrt(252) if len(returns) > 1 else 0
+            'sharpe_ratio': np.mean(returns) / (np.std(returns) + 1e-9) * np.sqrt(252) if len(returns) > 1 else 0,
+            'win_trades': self.win_trad,
+            'win_rate': ((self.win_trad / len(sell_trades)) * 100  ) if len(drawdowns) > 0  and self.win_trad > 0 else 0
         }
             
     def render(self, mode='human'):
