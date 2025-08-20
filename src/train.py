@@ -247,8 +247,8 @@ def train_agent(
                     
                     # Try to load actor_loss_per_replay data
                     if history_ep is not None:
-                        # actor_loss_path = f'results/{symbol}_actor_loss_per_replay_ep{history_ep}.npy'
-                        actor_loss_path = f'results/{symbol}_actor_loss_per_replay_ep{start_episode}.npy'
+                        actor_loss_path = f'results/{symbol}_actor_loss_per_replay_ep{history_ep}.npy'
+                        # actor_loss_path = f'results/{symbol}_actor_loss_per_replay_ep{start_episode}.npy'
 
                     else:
                         # Find the latest actor loss file
@@ -262,14 +262,14 @@ def train_agent(
                     if os.path.exists(actor_loss_path):
                         try:
                             actor_loss_per_replay = np.load(actor_loss_path).tolist()
-                            print(f"Loaded actor loss per replay data: {len(actor_loss_per_replay)} records")
+                            print(f"Loaded actor loss per replay data: {len(actor_loss_per_replay)} records from {actor_loss_path}")
                         except Exception as e:
                             print(f"Error loading actor loss data: {e}")
                     
                     # Similarly for trajectory steps
                     if history_ep is not None:
-                        # trajectory_steps_path = f'results/{symbol}_trajectory_steps_ep{history_ep}.npy'
-                        trajectory_steps_path = f'results/{symbol}_trajectory_steps_ep{start_episode}.npy'
+                        trajectory_steps_path = f'results/{symbol}_trajectory_steps_ep{history_ep}.npy'
+                        # trajectory_steps_path = f'results/{symbol}_trajectory_steps_ep{start_episode}.npy'
 
                     else:
                         # Find the latest trajectory steps file
@@ -283,7 +283,7 @@ def train_agent(
                     if os.path.exists(trajectory_steps_path):
                         try:
                             trajectory_steps = np.load(trajectory_steps_path).tolist()
-                            print(f"Loaded trajectory steps data: {len(trajectory_steps)} episodes")
+                            print(f"Loaded trajectory steps data: {len(trajectory_steps)} episodes from {trajectory_steps_path}")
                         except Exception as e:
                             print(f"Error loading trajectory steps data: {e}")
                     
@@ -451,7 +451,7 @@ def train_agent(
             print(f"Collected {steps} steps, Final reward: {episode_reward:.2f}, Net worth: ${info['net_worth']:.2f}")
             print(f"Orders executed: {orders_count}")
             print(f"Win Trade: {train_performance_metrics['win_trades']}")
-            print(f"Final Win Rate : {train_performance_metrics['win_rate']:.2%}%")
+            print(f"Final Win Rate : {train_performance_metrics['win_rate']:.2f}%")
             
             # Make sure trajectory_steps_per_episode is being tracked
             if 'trajectory_steps_per_episode' in train_history:
@@ -720,8 +720,8 @@ def train_agent(
     print(f"Avg Position Size: {np.mean(position_sizes):.2f}")
     # print(f"Total Trades:{performance_metrics['win_trades']} Win Trades: {performance_metrics['win_trades']}")
     print(f"Win Trades: {performance_metrics['win_trades']}")
-    print(f"Max Drawdown: {performance_metrics['max_drawdown']:.2%}")
-    print(f"Final Win Rate : {performance_metrics['win_rate']:.2%}%")
+    print(f"Max Drawdown: {performance_metrics['max_drawdown']:.2f}")
+    print(f"Final Win Rate : {performance_metrics['win_rate']:.2f}%")
     # print(f"Win Rate: {test_agent.win_trades}/{(performance_metrics['total_trades'])} = {test_agent.win_trades/max(1, test_agent.trade_history.count()):.2% or 0}")
     
     # Compare to buy and hold strategy
