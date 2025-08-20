@@ -247,7 +247,9 @@ def train_agent(
                     
                     # Try to load actor_loss_per_replay data
                     if history_ep is not None:
-                        actor_loss_path = f'results/{symbol}_actor_loss_per_replay_ep{history_ep}.npy'
+                        # actor_loss_path = f'results/{symbol}_actor_loss_per_replay_ep{history_ep}.npy'
+                        actor_loss_path = f'results/{symbol}_actor_loss_per_replay_ep{start_episode}.npy'
+
                     else:
                         # Find the latest actor loss file
                         actor_loss_files = [f for f in os.listdir('results') if f.startswith(f'{symbol}_actor_loss_per_replay_ep') and f.endswith('.npy')]
@@ -266,7 +268,9 @@ def train_agent(
                     
                     # Similarly for trajectory steps
                     if history_ep is not None:
-                        trajectory_steps_path = f'results/{symbol}_trajectory_steps_ep{history_ep}.npy'
+                        # trajectory_steps_path = f'results/{symbol}_trajectory_steps_ep{history_ep}.npy'
+                        trajectory_steps_path = f'results/{symbol}_trajectory_steps_ep{start_episode}.npy'
+
                     else:
                         # Find the latest trajectory steps file
                         trajectory_files = [f for f in os.listdir('results') if f.startswith(f'{symbol}_trajectory_steps_ep') and f.endswith('.npy')]
