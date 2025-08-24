@@ -78,7 +78,12 @@ class QHead(tf.keras.Model):
 class QNetwork(tf.keras.Model):
     def __init__(self, obs_shape, n_actions, arch="mlp", window=32, dueling=False):
         super().__init__()
+        self.obs_shape = obs_shape
+        self.n_actions = n_actions
         self.arch = arch
+        self.window = window
+        self.dueling = dueling
+
         if arch == "mlp":
             in_dim = mlp_state_dim(window)
             self.body = MLPBody(in_dim)
@@ -97,3 +102,18 @@ class QNetwork(tf.keras.Model):
     def call(self, x):
         z = self.body(x)
         return self.head(z)
+
+    def get_config(self):
+        """Return the configuration of the QNetwork for serialization."""
+        return {
+            "obs_shape": self.obs_shape,
+            "n_actions": self.n_actions,
+            "arch": self.arch,
+            "window": self.window,
+            "dueling": self.dueling
+        }
+
+    @classmethod
+    def from_config(cls, config):
+        """Create a QNetwork instance from its configuration."""
+        return cls(**config)

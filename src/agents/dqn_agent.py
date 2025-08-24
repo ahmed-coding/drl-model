@@ -116,3 +116,12 @@ class DQNAgent:
 
     def update_target(self):
         self.target_net.load_state_dict(self.policy_net.state_dict())
+
+    def load_models(self, actor_path, critic_path):
+        """Load actor and critic models from disk"""
+        from src.models.networks import QNetwork  # Import QNetwork to register it as a custom object
+        custom_objects = {"QNetwork": QNetwork}  # Register custom objects
+        self.policy_net = tf.keras.models.load_model(
+            actor_path, custom_objects=custom_objects)
+        self.target_net = tf.keras.models.load_model(
+            critic_path, custom_objects=custom_objects)
