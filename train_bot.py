@@ -49,9 +49,9 @@ if __name__ == "__main__":
                         help='Enable mixed precision training for faster GPU training')
     parser.add_argument('--resume-from', type=int, default=0,
                         help='Resume training from a specific episode (default: 0, starts from beginning)')
-    parser.add_argument('--model', type=str, default='cnn-lstm',
-                        choices=['cnn-lstm', 'dqn', 'ppo'],
-                        help='Model architecture to use (default: cnn-lstm)')
+    parser.add_argument('--model', type=str, default='ppo',
+                        choices=['dqn', 'ppo'],
+                        help='Model architecture to use (default: ppo)')
 
     args = parser.parse_args()
 

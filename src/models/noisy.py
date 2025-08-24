@@ -1,47 +1,58 @@
-
+import tensorflow as tf
+from tensorflow.keras.layers import Layer
 import math
-import torch
-import torch.nn as nn
 
-class NoisyLinear(nn.Module):
+
+class NoisyLinear(Layer):
     """
     NoisyNet Linear layer (Fortunato et al.)
     """
+
     def __init__(self, in_features, out_features, sigma_init=0.5):
         super().__init__()
         self.in_features = in_features
         self.out_features = out_features
-        self.weight_mu = nn.Parameter(torch.empty(out_features, in_features))
-        self.weight_sigma = nn.Parameter(torch.empty(out_features, in_features))
-        self.register_buffer("weight_epsilon", torch.empty(out_features, in_features))
-        self.bias_mu = nn.Parameter(torch.empty(out_features))
-        self.bias_sigma = nn.Parameter(torch.empty(out_features))
-        self.register_buffer("bias_epsilon", torch.empty(out_features))
-        self.reset_parameters(sigma_init)
-        self.reset_noise()
+        self.sigma_init = sigma_init
 
-    def reset_parameters(self, sigma_init):
+    def build(self, input_shape):
         mu_range = 1 / math.sqrt(self.in_features)
-        self.weight_mu.data.uniform_(-mu_range, mu_range)
-        self.weight_sigma.data.fill_(sigma_init / math.sqrt(self.in_features))
-        self.bias_mu.data.uniform_(-mu_range, mu_range)
-        self.bias_sigma.data.fill_(sigma_init / math.sqrt(self.out_features))
+        self.weight_mu = self.add_weight(
+            shape=(self.in_features, self.out_features),
+            initializer=tf.keras.initializers.RandomUniform(
+                -mu_range, mu_range),
+            trainable=True,
+            name="weight_mu"
+        )
+        self.weight_sigma = self.add_weight(
+            shape=(self.in_features, self.out_features),
+            initializer=tf.keras.initializers.Constant(
+                self.sigma_init / math.sqrt(self.in_features)),
+            trainable=True,
+            name="weight_sigma"
+        )
+        self.bias_mu = self.add_weight(
+            shape=(self.out_features,),
+            initializer=tf.keras.initializers.RandomUniform(
+                -mu_range, mu_range),
+            trainable=True,
+            name="bias_mu"
+        )
+        self.bias_sigma = self.add_weight(
+            shape=(self.out_features,),
+            initializer=tf.keras.initializers.Constant(
+                self.sigma_init / math.sqrt(self.out_features)),
+            trainable=True,
+            name="bias_sigma"
+        )
 
-    def reset_noise(self):
-        epsilon_in = self._scale_noise(self.in_features)
-        epsilon_out = self._scale_noise(self.out_features)
-        self.weight_epsilon.copy_(epsilon_out.ger(epsilon_in))
-        self.bias_epsilon.copy_(epsilon_out)
-
-    def _scale_noise(self, size):
-        x = torch.randn(size)
-        return x.sign().mul_(x.abs().sqrt_())
-
-    def forward(self, x):
-        if self.training:
-            w = self.weight_mu + self.weight_sigma * self.weight_epsilon
-            b = self.bias_mu + self.bias_sigma * self.bias_epsilon
+    def call(self, inputs, training=None):
+        if training:
+            weight_epsilon = tf.random.normal(
+                (self.in_features, self.out_features))
+            bias_epsilon = tf.random.normal((self.out_features,))
+            weight = self.weight_mu + self.weight_sigma * weight_epsilon
+            bias = self.bias_mu + self.bias_sigma * bias_epsilon
         else:
-            w = self.weight_mu
-            b = self.bias_mu
-        return torch.nn.functional.linear(x, w, b)
+            weight = self.weight_mu
+            bias = self.bias_mu
+        return tf.matmul(inputs, weight) + bias

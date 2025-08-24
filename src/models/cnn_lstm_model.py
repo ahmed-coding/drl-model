@@ -3,7 +3,7 @@ from tensorflow.keras.models import Model
 from tensorflow.keras.layers import Input, Dense, Conv1D, MaxPooling1D, LSTM, Flatten, Concatenate, Dropout
 from tensorflow.keras.optimizers import Adam
 import os
-from paper22_models.models.networks import QNetwork
+from .networks import QNetwork
 
 os.environ['TF_FORCE_GPU_ALLOW_GROWTH'] = 'true'
 
@@ -43,7 +43,6 @@ class CNNLSTM:
         inputs = Input(shape=self.input_shape)
 
         # Feature Learning section
-        # Conv1D layer (output shape = 100, 32)
         x = Conv1D(
             filters=32,
             kernel_size=3,
@@ -51,42 +50,30 @@ class CNNLSTM:
             activation='relu',
             name='actor_conv_1'
         )(inputs)
-        # MaxPooling1D layer (output shape = 50, 32)
         x = MaxPooling1D(pool_size=2, name='actor_pool_1')(x)
 
         # Sequence Learning section
-        # LSTM layers (output shape = None, 32)
         x = LSTM(
             units=32,
             return_sequences=False,
             name='actor_lstm_1'
         )(x)
 
-        # Convert TensorFlow tensor to PyTorch tensor for QNetwork
-        import torch
-        from tensorflow.keras import backend as K
-        x_torch = torch.tensor(K.eval(x), dtype=torch.float32)
-
-        # Initialize QNetwork
+        # Pass the data through QNetwork
         q_network = QNetwork(
             obs_shape=self.input_shape,
             n_actions=self.action_space,
             arch="mlp",  # You can change this to "cnn1d" or "cnn2d" as needed
             window=self.input_shape[0]
         )
-
-        # Pass the data through QNetwork
-        q_values = q_network(x_torch)
-
-        # Convert PyTorch tensor back to TensorFlow tensor
-        q_values_tf = K.constant(q_values.detach().numpy())
+        q_values = q_network(x)
 
         # Output Dense layer (output shape = None, action_space)
         outputs = Dense(
             units=self.action_space,
             activation='softmax',
             name='actor_output'
-        )(q_values_tf)
+        )(q_values)
 
         # Create model
         model = Model(inputs=inputs, outputs=outputs,

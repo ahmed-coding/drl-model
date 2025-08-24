@@ -1,4 +1,3 @@
-from src.models.cnn_lstm_agent import CNNLSTMAgent
 from src.agents.dqn_agent import DQNAgent
 from src.agents.ppo_agent import PPOAgent
 from src.env.crypto_env import CryptoTradingEnv
@@ -200,12 +199,7 @@ def train_agent(
             action_space=action_space,
             use_lr_schedule=use_lr_schedule
         )
-    elif model == 'cnn-lstm':
-        agent = CNNLSTMAgent(
-            input_shape=input_shape,
-            action_space=action_space,
-            use_lr_schedule=use_lr_schedule
-        )
+
     else:
         raise ValueError(f"Unsupported model architecture: {model}")
 
