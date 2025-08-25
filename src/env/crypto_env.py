@@ -144,10 +144,15 @@ class CryptoTradingEnv(gym.Env):
         """Execute the specified action"""
         # Record the action for metrics
         action_type = ["BUY", "HOLD", "SELL"][action]
+        # calculate stop lose and take profit
+        sl_price = self.entry_price * (1 - 0.01)
+        tp_price = self.entry_price * (1 + 0.015)
+        sl_triggered = price <= sl_price and self.entry_price != 0
+        tp_triggered = price >= tp_price and self.entry_price != 0
 
         if action == 0:  # Buy
             self._buy_crypto(price)
-        elif action == 2:  # Sell
+        elif action == 2 or sl_triggered or tp_triggered:  # Sell
             self._sell_crypto(price)
         # Else: Hold - do nothing
 
