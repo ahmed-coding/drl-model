@@ -68,6 +68,7 @@ class CryptoTradingEnv(gym.Env):
         self.positions_history = [0]
 
         # Track win Rate
+        self.total_trades = 0
         self.win_trad = 0
 
         # Get first observation
@@ -181,6 +182,7 @@ class CryptoTradingEnv(gym.Env):
 
             # Update Entry Price
             self.entry_price = price
+            self.total_trades += 1
 
             # Record trade with timestamp
             self.trades.append({

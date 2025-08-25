@@ -12,7 +12,10 @@ python train_bot.py --start-date 2020-1-1 --end-date 2020-5-1 --trajectory-size 
 
 python train_bot.py --start-date 2020-1-1 --end-date 2020-5-1 --trajectory-size 2000  --episodes 30  --resume-from 10 --interval 3m 
 
-python train_bot.py --start-date 2020-1-1 --end-date 2023-1-1 --trajectory-size 2000  --episodes 77  --resume-from 30 --interval 3m 
+python train_bot.py --start-date 2020-1-1 --end-date 2023-1-1 --trajectory-size 2000  --episodes 77  --resume-from 30 --interval 3m
+
+python train_bot.py --start-date 2020-1-1 --end-date 2023-1-1 --trajectory-size 2000  --episodes 100  --resume-from 77 --interval 3m 
+
 
 python train_bot.py --start-date 2020-1-1 --end-date 2020-1-15 --trajectory-size 2000 --resume-from 5 --episodes 15 --interval 3m 
 
