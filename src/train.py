@@ -401,7 +401,7 @@ def train_agent(
         }
 
     best_reward = -np.inf
-    trajectory_size = int(len(train_df))
+    # trajectory_size = int(len(train_df))
 
     # Start training loop (matching pseudocode in Figure 5)
     print("Starting training (following flowchart in Figure 4)...")
