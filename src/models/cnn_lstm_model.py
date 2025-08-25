@@ -3,6 +3,9 @@ from tensorflow.keras.models import Model
 from tensorflow.keras.layers import Input, Dense, Conv1D, MaxPooling1D, LSTM, Flatten, Concatenate, Dropout
 from tensorflow.keras.optimizers import Adam
 import os
+
+from tensorflow.keras.models import Sequential, Model
+from tensorflow.keras.layers import Dense, LSTM, Dropout, Input, Concatenate, BatchNormalization, Add, Lambda
 from .networks import QNetwork
 
 os.environ['TF_FORCE_GPU_ALLOW_GROWTH'] = 'true'
@@ -42,6 +45,16 @@ class CNNLSTM:
         # Input layer (output shape = lookback_window, features)
         inputs = Input(shape=self.input_shape)
 
+        # First processing block
+        x = Dense(256, activation='relu')(inputs)
+        x = BatchNormalization()(x)
+        x = Dropout(0.3)(x)
+
+        # Second processing block
+        x = Dense(128, activation='relu')(x)
+        x = BatchNormalization()(x)
+        x = Dropout(0.3)(x)
+
         # Feature Learning section
         x = Conv1D(
             filters=32,
@@ -58,22 +71,35 @@ class CNNLSTM:
             return_sequences=False,
             name='actor_lstm_1'
         )(x)
+        # Final processing
+        x = Dense(64, activation='relu')(x)
+        x = BatchNormalization()(x)
 
-        # Pass the data through QNetwork
-        q_network = QNetwork(
-            obs_shape=self.input_shape,
-            n_actions=self.action_space,
-            arch="mlp",  # You can change this to "cnn1d" or "cnn2d" as needed
-            window=self.input_shape[0]
-        )
-        q_values = q_network(x)
+        # # Pass the data through QNetwork
+        # q_network = QNetwork(
+        #     obs_shape=self.input_shape,
+        #     n_actions=self.action_space,
+        #     arch="mlp",  # You can change this to "cnn1d" or "cnn2d" as needed
+        #     window=self.input_shape[0]
+        # )
+        # q_values = q_network(x)
+
+        # Flatten layer (output shape = None, 32)
+        x = Flatten(name='actor_flatten')(x)
+
+        # Dense layer (output shape = None, 32)
+        x = Dense(
+            units=32,
+            activation='relu',
+            name='actor_dense_1'
+        )(x)
 
         # Output Dense layer (output shape = None, action_space)
         outputs = Dense(
             units=self.action_space,
             activation='softmax',
             name='actor_output'
-        )(q_values)
+        )(x)
 
         # Create model
         model = Model(inputs=inputs, outputs=outputs,
