@@ -52,6 +52,8 @@ if __name__ == "__main__":
     parser.add_argument('--model', type=str, default='ppo',
                         choices=['dqn', 'ppo'],
                         help='Model architecture to use (default: ppo)')
+    parser.add_argument('--lr-schedule', action='store_true',
+                        help='to enable/disable learning rate scheduling')
 
     args = parser.parse_args()
 
@@ -100,6 +102,8 @@ if __name__ == "__main__":
     print(
         f"  - Mixed precision: {'Enabled' if args.mixed_precision and use_gpu else 'Disabled'}")
     print(f"  - Model architecture: {args.model}")
+    print(
+        f" - Learning rate scheduling: {'Enabled' if args.lr_schedule else 'Disabled'}")
 
     # Check if we're resuming from a specific episode
     start_episode = args.resume_from
@@ -128,5 +132,6 @@ if __name__ == "__main__":
         save_freq=args.save_freq,
         use_gpu=not args.no_gpu,
         start_episode=start_episode,
-        model=args.model
+        model=args.model,
+        use_lr_schedule=args.lr_schedule
     )
