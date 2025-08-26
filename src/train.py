@@ -182,7 +182,8 @@ def train_agent(
     # Get input shape and action space from environment
     input_shape = train_env.observation_space.shape
     action_space = train_env.action_space.n
-
+    print(
+        f"--- The input shape was {input_shape} and action space was {action_space} ----")
     # Step 5: Initialize Actor and Critic model (as shown in Figure 4)
     print(
         f"Step 5: Initializing Actor and Critic models for {model} architecture...")
