@@ -70,6 +70,7 @@ class CryptoTradingEnv(gym.Env):
         # Track win Rate
         self.total_trades = 0
         self.win_trad = 0
+        self.order_count = 0
 
         # Get first observation
         return self._next_observation()
@@ -135,7 +136,8 @@ class CryptoTradingEnv(gym.Env):
             'crypto_held': self.crypto_held,
             'current_price': current_price,
             'return_pct': current_return,
-            'position': self.position
+            'position': self.position,
+            'order_count': self.order_count
         }
 
         return obs, reward, done, info
@@ -188,6 +190,7 @@ class CryptoTradingEnv(gym.Env):
             # Update Entry Price
             self.entry_price = price
             self.total_trades += 1
+            self.order_count += 1
 
             # Record trade with timestamp
             self.trades.append({
@@ -217,7 +220,7 @@ class CryptoTradingEnv(gym.Env):
 
             # Update balance and holdings
             self.balance += sell_amount
-
+            self.order_count += 1
             # wpdate win trade
             if self.entry_price < price:
 
@@ -279,9 +282,9 @@ class CryptoTradingEnv(gym.Env):
             }
 
         # Calculate metrics
-        trade_df = self.get_trade_history()
-        buy_trades = trade_df[trade_df['type'] == 'buy']
-        sell_trades = trade_df[trade_df['type'] == 'sell']
+        # trade_df = self.get_trade_history()
+        # # buy_trades = trade_df[trade_df['type'] == 'buy']
+        # # sell_trades = trade_df[trade_df['type'] == 'sell']
 
         # Calculate returns and drawdowns
         returns = np.array(self.returns_history)
@@ -290,14 +293,14 @@ class CryptoTradingEnv(gym.Env):
         drawdowns = (cummax - net_worths) / cummax
 
         return {
-            'total_trades': len(buy_trades) + len(sell_trades),
+            'total_trades': self.order_count,
             'final_balance': self.balance,
             'final_net_worth': self.net_worth,
             'return_pct': (self.net_worth / self.initial_balance - 1) * 100,
             'max_drawdown': np.max(drawdowns) * 100 if len(drawdowns) > 0 else 0,
             'sharpe_ratio': np.mean(returns) / (np.std(returns) + 1e-9) * np.sqrt(252) if len(returns) > 1 else 0,
             'win_trades': self.win_trad,
-            'win_rate': ((self.win_trad / len(sell_trades)) * 100) if len(drawdowns) > 0 and self.win_trad > 0 else 0
+            'win_rate': ((self.win_trad / self.total_trades) * 100) if len(drawdowns) > 0 and self.win_trad > 0 else 0
         }
 
     def render(self, mode='human'):

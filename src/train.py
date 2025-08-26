@@ -448,8 +448,9 @@ def train_agent(
                     pnl = info['net_worth'] - train_env.prev_net_worth
 
                     # Count orders (buy or sell actions)
-                    if action in [0, 2]:  # 0 = Buy, 2 = Sell
-                        orders_count += 1
+                    # if action in [0, 2]:  # 0 = Buy, 2 = Sell
+                    # orders_count += 1
+                    orders_count = info['order_count']
 
                     # Store experience in agent memory with risk information
                     agent.remember(state, action, reward,
@@ -470,10 +471,11 @@ def train_agent(
 
                     best_net_worth = info["net_worth"] if info["net_worth"] > best_net_worth else best_net_worth
                     worst_net_worth = info["net_worth"] if info["net_worth"] < worst_net_worth else worst_net_worth
+
                     # Update progress bar
                     pbar.update(1)
                     pbar.set_postfix({
-                        'orders_count': f'{orders_count}',
+                        'orders_count': f'{info["order_count"]}',
                         'reward': f'{episode_reward:.2f}',
                         'net_worth': f'${info["net_worth"]:.2f}',
                         'best_net_worth': f'${best_net_worth:.2f}',
@@ -493,7 +495,8 @@ def train_agent(
             # Print trajectory summary
             print(
                 f"Collected {steps} steps, Final reward: {episode_reward:.2f}, Net worth: ${info['net_worth']:.2f}")
-            print(f"Orders executed: {orders_count}")
+            print(
+                f"Orders executed: {train_performance_metrics['total_trades']}")
             print(f"Win Trade: {train_performance_metrics['win_trades']}")
             print(
                 f"Final Win Rate : {train_performance_metrics['win_rate']:.2f}%")
@@ -716,8 +719,9 @@ def train_agent(
         pnl = info['net_worth'] - test_env.prev_net_worth
         test_reward += reward
         # Track trade information if this was a buy or sell action
+        toreder_count = info['order_count']
         if action in [0, 2]:
-            toreder_count += 1
+            # toreder_count += 1
             test_trades.append({
                 'action': 'buy' if action == 0 else 'sell',
                 'price': info['current_price'],
@@ -774,7 +778,8 @@ def train_agent(
     print(f"Final Balance: ${test_env.net_worth:.2f}")
     print(f"Return: ${test_return:.2f} ({test_return_pct:.2f}%)")
     print(f"Avg Position Size: {np.mean(position_sizes):.2f}")
-    # print(f"Total Trades:{performance_metrics['win_trades']} Win Trades: {performance_metrics['win_trades']}")
+    print(
+        f"Total Trades:{performance_metrics['total_trades']}")
     print(f"Win Trades: {performance_metrics['win_trades']}")
     print(f"Max Drawdown: {performance_metrics['max_drawdown']:.2f}")
     print(f"Final Win Rate : {performance_metrics['win_rate']:.2f}%")
