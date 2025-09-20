@@ -109,6 +109,8 @@ class CNNLSTM:
 
     def _build_critic_model(self):
         """Build the critic model with similar architecture to actor"""
+
+        # return self._build_actor_model()
         # Input layer (output shape = 100, 4)
         inputs = Input(shape=self.input_shape)
 
@@ -132,6 +134,14 @@ class CNNLSTM:
             return_sequences=False,
             name='critic_lstm_1'
         )(x)
+        # q_network = QNetwork(
+        #     obs_shape=self.input_shape,
+        #     n_actions=self.action_space,
+        #     arch="mlp",  # You can change this to "cnn1d" or "cnn2d" as needed
+        #     window=self.input_shape[0]
+        # )
+        # q_values = q_network(x)
+        # x = q_values
 
         # Flatten layer (output shape = None, 32)
         x = Flatten(name='critic_flatten')(x)

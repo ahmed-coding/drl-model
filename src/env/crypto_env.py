@@ -24,7 +24,8 @@ class CryptoTradingEnv(gym.Env):
                 "DataFrame must contain 'close_orig' column for trading calculations")
 
         # Define our 4 specific features for the model input
-        self.feature_columns = ['close_diff', 'rsi', 'atr', 'cmf']
+        # self.feature_columns = ['close_diff', 'rsi', 'atr', 'cmf']
+        self.feature_columns = self.df.columns.tolist()
 
         # Verify all required features exist for the model
         missing_features = [

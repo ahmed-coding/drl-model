@@ -358,9 +358,10 @@ class DataProcessor:
         df.set_index('timestamp', inplace=True)
 
         # Convert price and volume columns to float
-        # numeric_columns = ['open', 'high', 'low', 'close', 'volume', 'quote_asset_volume', 'number_of_trades', 'taker_buy_base_vol', 'taker_buy_quote_vol' ,'liquidity']
+        numeric_columns = ['open', 'high', 'low', 'close', 'volume', 'quote_asset_volume',
+                           'number_of_trades', 'taker_buy_base_vol', 'taker_buy_quote_vol', 'liquidity']
 
-        numeric_columns = ['open', 'high', 'low', 'close', 'volume']
+        # numeric_columns = ['open', 'high', 'low', 'close', 'volume']
         df[numeric_columns] = df[numeric_columns].astype(float)
 
         # Keep only essential columns
