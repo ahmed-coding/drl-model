@@ -32,6 +32,8 @@ python train_bot.py --start-date 2022-1-1 --end-date 2023-1-1 --trajectory-size 
 
 python train_bot.py --start-date 2022-1-1 --end-date 2023-1-1 --trajectory-size 1000  --episodes 150 --resume-from 54  --interval 1h --lr-schedule
 
+python train_bot.py --start-date 2022-1-1 --end-date 2023-1-1 --trajectory-size 1000  --episodes 200 --resume-from 150  --interval 1h --lr-schedule
+
 
 ----- For Example
 python train_bot.py --start-date 2020-1-1 --end-date 2020-1-15 --trajectory-size 2000 --resume-from 5 --episodes 15 --interval 3m --mixed-precision --lr-schedule
