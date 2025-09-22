@@ -9,12 +9,18 @@ def mlp_state_dim(window, feats=5):
 class MLPBody(tf.keras.Model):
     def __init__(self, in_dim, hidden=256):
         super().__init__()
+        self.in_dim = in_dim  # Store input dimension for debugging
         self.net = tf.keras.Sequential([
+            layers.Input(shape=(in_dim,)),  # Explicitly define input shape
             layers.Dense(hidden, activation='relu'),
             layers.Dense(hidden, activation='relu')
         ])
 
     def call(self, x):
+        # Flatten input if necessary
+        if len(x.shape) > 2:
+            # Flatten to [batch_size, in_dim]
+            x = tf.reshape(x, [tf.shape(x)[0], -1])
         return self.net(x)
 
 
@@ -85,7 +91,8 @@ class QNetwork(tf.keras.Model):
         self.dueling = dueling
 
         if arch == "mlp":
-            in_dim = mlp_state_dim(window)
+            # Correctly calculate the input dimension for MLP
+            in_dim = obs_shape[0] * obs_shape[1]
             self.body = MLPBody(in_dim)
             body_dim = 256
         elif arch == "cnn1d":

@@ -197,9 +197,9 @@ def train_agent(
         )
     elif model == 'dqn':
         agent = DQNAgent(
-            input_shape=input_shape,
-            action_space=action_space,
-            use_lr_schedule=use_lr_schedule,
+            obs_shape=input_shape,
+            n_actions=action_space,
+            # use_lr_schedule=use_lr_schedule,
             gamma=0.70
         )
 
@@ -865,6 +865,10 @@ def save_training_metrics(history, symbol, episode):
                 'critic_loss': history['critic_loss'],
                 'total_loss': history['total_loss'],
                 'orders': history.get('orders_per_episode', []) if 'orders_per_episode' in history else [],
+                'time_per_episode': history['time_per_episode'],
+                'win_rate': history['win_rate'],
+                'reward': history['reward'],
+
             })
             csv_path = f'results/{symbol}_training_metrics_ep{episode}.csv'
             metrics_df.to_csv(csv_path, index=False)
