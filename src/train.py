@@ -86,7 +86,7 @@ def train_agent(
     start_episode=0,             # Starting episode for resuming training
     use_lr_schedule=False,        # Flag to enable/disable learning rate scheduling
     # Model architecture to use ('ppo', 'dqn', or 'cnn-lstm')
-    model='ppo'
+    model='dqn'
 ):
     """
     Train the agent with cryptocurrency data following the flowchart in Figure 4
