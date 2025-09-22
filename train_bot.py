@@ -1,3 +1,4 @@
+from src.train import train_agent
 import os
 import sys
 
@@ -7,13 +8,13 @@ os.environ['TF_FORCE_GPU_ALLOW_GROWTH'] = 'true'
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 # Import the train_agent function
-from src.train import train_agent
 
 if __name__ == "__main__":
     # Parse command line arguments if any
     import argparse
-    
-    parser = argparse.ArgumentParser(description='Train the cryptocurrency trading bot')
+
+    parser = argparse.ArgumentParser(
+        description='Train the cryptocurrency trading bot')
     parser.add_argument('--symbol', type=str, default='BTCUSDT',
                         help='Trading pair symbol (default: BTCUSDT)')
     parser.add_argument('--interval', type=str, default='1h',
@@ -48,9 +49,14 @@ if __name__ == "__main__":
                         help='Enable mixed precision training for faster GPU training')
     parser.add_argument('--resume-from', type=int, default=0,
                         help='Resume training from a specific episode (default: 0, starts from beginning)')
-    
+    parser.add_argument('--model', type=str, default='ppo',
+                        choices=['dqn', 'ppo'],
+                        help='Model architecture to use (default: ppo)')
+    parser.add_argument('--lr-schedule', action='store_true',
+                        help='to enable/disable learning rate scheduling')
+
     args = parser.parse_args()
-    
+
     # If fast_train is enabled, use fewer episodes
     if args.fast_train:
         episodes = 100
@@ -60,7 +66,6 @@ if __name__ == "__main__":
         episodes = args.episodes
         print(f"🔄 Full training mode with {episodes} episodes")
 
-    
     # GPU configuration
     if args.no_gpu:
         use_gpu = False
@@ -68,7 +73,7 @@ if __name__ == "__main__":
     else:
         use_gpu = True
         print("🔍 Checking for available GPUs...")
-    
+
     # Enable mixed precision if requested
     if args.mixed_precision and use_gpu:
         try:
@@ -80,8 +85,9 @@ if __name__ == "__main__":
         except Exception as e:
             print(f"⚠️ Warning: Could not enable mixed precision: {e}")
             print("Continuing with default precision settings")
-    
-    print(f"\n📈 Starting training for {args.symbol} from {args.start_date} to {args.end_date} in interval {args.interval}")
+
+    print(
+        f"\n📈 Starting training for {args.symbol} from {args.start_date} to {args.end_date} in interval {args.interval}")
     print(f"📊 Training configuration:")
     print(f"  - Episodes: {episodes}")
     print(f"  - Trajectory size: {args.trajectory_size} steps per episode")
@@ -93,18 +99,22 @@ if __name__ == "__main__":
     print(f"  - Test data split: {args.test_split * 100}%")
     print(f"  - Model save frequency: Every {args.save_freq} episodes")
     print(f"  - GPU training: {'Disabled' if args.no_gpu else 'Enabled'}")
-    print(f"  - Mixed precision: {'Enabled' if args.mixed_precision and use_gpu else 'Disabled'}")
-    
+    print(
+        f"  - Mixed precision: {'Enabled' if args.mixed_precision and use_gpu else 'Disabled'}")
+    print(f"  - Model architecture: {args.model}")
+    print(
+        f" - Learning rate scheduling: {'Enabled' if args.lr_schedule else 'Disabled'}")
+
     # Check if we're resuming from a specific episode
     start_episode = args.resume_from
     if start_episode > 0:
         print(f"🔄 Resuming training from episode {start_episode}")
-    
+
     # Create required directories
     os.makedirs('models', exist_ok=True)
     os.makedirs('results', exist_ok=True)
     os.makedirs('results/plots', exist_ok=True)
-    
+
     # Run the training with the CNN-LSTM architecture
     train_agent(
         symbol=args.symbol,
@@ -121,5 +131,7 @@ if __name__ == "__main__":
         commission=args.commission,
         save_freq=args.save_freq,
         use_gpu=not args.no_gpu,
-        start_episode=start_episode
+        start_episode=start_episode,
+        model=args.model,
+        use_lr_schedule=args.lr_schedule
     )

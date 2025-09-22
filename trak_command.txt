@@ -1,27 +1,42 @@
-python train_bot.py --start-date 2020-1-1 --end-date 2020-1-15 --trajectory-size 2000  --episodes 5 --interval 1m 
+python train_bot.py --start-date 2020-1-1 --end-date 2020-3-1 --trajectory-size 2000  --episodes 7 --interval 5m 
 
-python train_bot.py --start-date 2020-1-1 --end-date 2020-1-15 --trajectory-size 2000 --resume-from 5 --episodes 15 --interval 3m 
+python train_bot.py --start-date 2020-1-1 --end-date 2020-3-1 --trajectory-size 2000  --episodes 7 --resume-from 1 --interval 5m 
 
-python train_bot.py --start-date 2020-1-1 --end-date 2020-1-15 --trajectory-size 2000 --resume-from 15 --episodes 40 --interval 3m
+python train_bot.py --start-date 2020-1-1 --end-date 2020-3-1 --trajectory-size 2000  --episodes 20 --resume-from 7 --interval 5m 
 
-python train_bot.py --start-date 2020-1-1 --end-date 2020-4-1 --trajectory-size 2000 --resume-from 40 --episodes 80 --interval 3m
+python train_bot.py --start-date 2020-1-1 --end-date 2020-3-1 --trajectory-size 2000  --episodes 25 --resume-from 20 --interval 5m 
 
-python train_bot.py --start-date 2020-1-1 --end-date 2020-4-1 --trajectory-size 2000 --resume-from 80 --episodes 120 --interval 3m
+python train_bot.py --start-date 2020-1-1 --end-date 2020-3-1 --trajectory-size 2000  --episodes 25 --resume-from 20 --interval 5m 
 
-python train_bot.py --start-date 2023-1-1 --end-date 2025-3-1 --trajectory-size 2000 --resume-from 120 --episodes 120 --interval 3m
+python train_bot.py --start-date 2020-1-1 --end-date 2020-5-1 --trajectory-size 2000  --episodes 10  --interval 3m 
 
-python train_bot.py --start-date 2023-1-1 --end-date 2025-3-1 --trajectory-size 2000 --resume-from 120 --episodes 150 --interval 3m
+python train_bot.py --start-date 2020-1-1 --end-date 2020-5-1 --trajectory-size 2000  --episodes 30  --resume-from 10 --interval 3m 
 
-python train_bot.py --start-date 2023-1-1 --end-date 2025-3-1 --trajectory-size 2000 --resume-from 150 --episodes 151 --interval 3m
+python train_bot.py --start-date 2020-1-1 --end-date 2023-1-1 --trajectory-size 2000  --episodes 77  --resume-from 30 --interval 3m
 
-python train_bot.py --start-date 2020-1-1 --end-date 2022-3-1 --trajectory-size 2000 --resume-from 150 --episodes 200 --interval 3m
+python train_bot.py --start-date 2020-1-1 --end-date 2023-1-1 --trajectory-size 2000  --episodes 100  --resume-from 77 --interval 3m 
 
-python train_bot.py --start-date 2021-1-1 --end-date 2022-2-3 --trajectory-size 2000 --resume-from 200 --episodes 300 --interval 3m
+python train_bot.py --start-date 2022-1-1 --end-date 2023-1-1 --trajectory-size 2000  --episodes 100  --resume-from 100 --interval 3m 
 
-python train_bot.py --start-date 2021-7-1 --end-date 2022-2-3 --trajectory-size 2000 --resume-from 256 --episodes 300 --interval 3m
+python train_bot.py --start-date 2022-1-1 --end-date 2022-5-1 --trajectory-size 2000  --episodes 111  --resume-from 100 --interval 3m --mixed-precision --lr-schedule
 
-python train_bot.py --start-date 2021-9-1 --end-date 2022-2-3 --trajectory-size 2000 --resume-from 268 --episodes 300 --interval 3m
+---- With New Model
 
-python train_bot.py --start-date 2021-11-1 --end-date 2022-2-3 --trajectory-size 2000 --resume-from 286 --episodes 300 --interval 3m
+python train_bot.py --start-date 2022-1-1 --end-date 2022-6-1 --trajectory-size 2000  --episodes 50  --interval 3m --lr-schedule
 
-python train_bot.py --start-date 2020-1-1 --end-date 2020-3-1 --trajectory-size 2000 --resume-from 1 --episodes 2 --interval 1m --batch-size 128 --no-gpu
+python train_bot.py --start-date 2022-1-1 --end-date 2023-1-1 --trajectory-size 2000  --episodes 50  --interval 3m --lr-schedule
+
+python train_bot.py --start-date 2022-1-1 --end-date 2023-1-1 --trajectory-size 2000  --episodes 50 --resume-from 5  --interval 3m --lr-schedule
+
+python train_bot.py --start-date 2022-1-1 --end-date 2023-1-1 --trajectory-size 7000  --episodes 54 --resume-from 50  --interval 1h --lr-schedule
+
+python train_bot.py --start-date 2022-1-1 --end-date 2023-1-1 --trajectory-size 1000  --episodes 150 --resume-from 54  --interval 1h --lr-schedule
+
+python train_bot.py --start-date 2022-1-1 --end-date 2023-1-1 --trajectory-size 1000  --episodes 200 --resume-from 150  --interval 1h --lr-schedule
+
+python train_bot.py --start-date 2020-1-1 --end-date 2024-1-1 --trajectory-size 1000  --episodes 250 --resume-from 200  --interval 1h --lr-schedule
+
+
+----- For Example
+python train_bot.py --start-date 2020-1-1 --end-date 2020-1-15 --trajectory-size 2000 --resume-from 5 --episodes 15 --interval 3m --mixed-precision --lr-schedule
+
