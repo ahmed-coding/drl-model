@@ -1,5 +1,7 @@
 python train_bot.py --start-date 2020-1-1 --end-date 2020-1-15 --trajectory-size 2000  --episodes 15 --interval 1h 
 
+python train_bot.py --start-date 2020-1-1 --end-date 2024-1-15 --trajectory-size 2000  --episodes 30 --resume-from 15 --interval 1h 
+
 
 ----- For Example
 python train_bot.py --start-date 2020-1-1 --end-date 2020-1-15 --trajectory-size 2000 --resume-from 5 --episodes 15 --interval 3m --mixed-precision --lr-schedule
