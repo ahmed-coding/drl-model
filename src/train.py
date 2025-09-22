@@ -192,13 +192,15 @@ def train_agent(
         agent = PPOAgent(
             input_shape=input_shape,
             action_space=action_space,
-            use_lr_schedule=use_lr_schedule
+            use_lr_schedule=use_lr_schedule,
+            gamma=0.70
         )
     elif model == 'dqn':
         agent = DQNAgent(
             input_shape=input_shape,
             action_space=action_space,
-            use_lr_schedule=use_lr_schedule
+            use_lr_schedule=use_lr_schedule,
+            gamma=0.70
         )
 
     else:
