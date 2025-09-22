@@ -210,7 +210,6 @@ def train_agent(
             # First try to load the latest model for crash recovery
             actor_path = f'models/{symbol}_actor_latest.keras'
             critic_path = f'models/{symbol}_critic_latest.keras'
-
             # If latest model doesn't exist, try older checkpoint formats as fallback
             if not os.path.exists(actor_path) or not os.path.exists(critic_path):
                 # Try checkpoint from specific episode
@@ -237,7 +236,7 @@ def train_agent(
 
                 # Load training history if available
                 history_path = f'results/{symbol}_training_metrics_ep{start_episode-1}.csv'
-
+                test_history_path = f'results/{symbol}_test_metrics.csv'
                 # If not found, try the latest history file
                 if not os.path.exists(history_path):
                     # Find the latest training metrics file
@@ -256,10 +255,17 @@ def train_agent(
                         print(
                             f"No episode-specific metrics found. Trying: {history_path}")
 
+                if os.path.exists(test_history_path):
+                    print(
+                        f"Loading Test history from {test_history_path}...")
+                    test_history_df = pd.read_csv(test_history_path)
+
+                else:
+                    test_history_df = []
+
                 if os.path.exists(history_path):
                     print(f"Loading training history from {history_path}...")
                     history_df = pd.read_csv(history_path)
-
                     # Check if we need to filter the history to match our starting episode
                     if max(history_df['episode']) >= start_episode:
                         history_df = history_df[history_df['episode']
@@ -342,6 +348,9 @@ def train_agent(
                         'actor_loss_per_replay': actor_loss_per_replay,
                         'orders_per_episode': history_df['orders'].tolist() if 'orders' in history_df.columns else [],
                         'trajectory_steps_per_episode': trajectory_steps,
+                        'time_per_episode': history_df['time_per_episode'].tolist(),
+                        'win_rate': history_df['win_rate'].tolist(),
+                        'reward': history_df['reward'].tolist(),
                     }
                 else:
                     print(
@@ -356,6 +365,9 @@ def train_agent(
                         'actor_loss_per_replay': [],
                         'orders_per_episode': [],
                         'trajectory_steps_per_episode': [],
+                        'time_per_episode': [],
+                        'win_rate': [],
+                        'reward': [],
                     }
             else:
                 print(
@@ -371,6 +383,9 @@ def train_agent(
                     'actor_loss_per_replay': [],
                     'orders_per_episode': [],
                     'trajectory_steps_per_episode': [],
+                    'time_per_episode': [],
+                    'win_rate': [],
+                    'reward': [],
                 }
         except Exception as e:
             print(f"Error loading checkpoint: {e}")
@@ -386,6 +401,9 @@ def train_agent(
                 'actor_loss_per_replay': [],
                 'orders_per_episode': [],
                 'trajectory_steps_per_episode': [],
+                'time_per_episode': [],
+                'win_rate': [],
+                'reward': [],
             }
     else:
         # Training metrics tracking for fresh start
@@ -399,6 +417,9 @@ def train_agent(
             'actor_loss_per_replay': [],
             'orders_per_episode': [],
             'trajectory_steps_per_episode': [],
+            'time_per_episode': [],
+            'win_rate': [],
+            'reward': [],
         }
 
     best_reward = -np.inf
@@ -547,8 +568,11 @@ def train_agent(
             train_history['actor_loss'].append(avg_actor_loss)
             train_history['critic_loss'].append(avg_critic_loss)
             train_history['total_loss'].append(avg_total_loss)
-            train_history['orders_per_episode'].append(orders_count)
-
+            train_history['orders_per_episode'].append(
+                train_performance_metrics['total_trades'])
+            train_history['win_rate'].append(
+                train_performance_metrics['win_rate'])
+            train_history['reward'].append(episode_reward)
             # Save model if performance improved (as shown in Figure 4)
             if episode_reward > best_reward:
                 best_reward = episode_reward
@@ -570,6 +594,7 @@ def train_agent(
             total_hours = total_time.total_seconds() / 3600
             print(f"Total training time so far: {total_hours:.2f} hours")
 
+            train_history['time_per_episode'].append(total_time)
             # Save models and training metrics at specified frequency
             if (episode + 1) % save_freq == 0:
                 print(f"Saving metrics at episode {episode+1}...")
